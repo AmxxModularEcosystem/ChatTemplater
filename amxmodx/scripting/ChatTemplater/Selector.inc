@@ -10,7 +10,7 @@
 #include <json>
 #include <ChatTemplater>
 
-new const SELECTOR_FILE[] = "/ChatTemplater/Selector.json";
+new const SELECTOR_FILE[] = "ChatTemplater/Selector.json";
 
 // Built-in selector keys. Each is an optional entry of Selector.json; a missing
 // entry falls back to the channel base key (see CTSelector_Builtin).

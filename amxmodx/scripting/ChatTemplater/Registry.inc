@@ -11,7 +11,7 @@
 #include <ChatTemplater>
 
 new const CHAT_TEMPLATE_TYPE_NAME[] = "ChatTemplate";
-new const TEMPLATES_DIR[] = "/ChatTemplater/Templates";
+new const TEMPLATES_DIR[] = "ChatTemplater/Templates";
 
 // Current (already sanitized) chat message, read by the {chat:text} callback.
 new PendingChatText[PARAM_CHAT_MESSAGE_MAX_LEN];

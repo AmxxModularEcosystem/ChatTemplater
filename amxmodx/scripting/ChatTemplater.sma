@@ -3,14 +3,14 @@
 #include <amxmodx>
 #include <ChatTemplater>
 
-#include "ChatTemplater/Registry.inc"
-#include "ChatTemplater/Selector.inc"
-#include "ChatTemplater/Core.inc"
-#include "ChatTemplater/API/General.inc"
+#include "ChatTemplater/Registry"
+#include "ChatTemplater/Selector"
+#include "ChatTemplater/Core"
+#include "ChatTemplater/API/General"
 
 public stock const PluginName[] = "ChatTemplater";
-public stock const PluginVersion[] = "1.0.0";
-public stock const PluginAuthor[] = "AmxxModularEcosystem";
+public stock const PluginVersion[] = "1.0.1";
+public stock const PluginAuthor[] = "ArKaNeMaN";
 public stock const PluginDescription[] = "Chat message templater built on ParamsController placeholders.";
 
 public plugin_init() {
