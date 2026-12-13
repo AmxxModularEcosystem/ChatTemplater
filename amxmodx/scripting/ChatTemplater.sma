@@ -14,6 +14,8 @@ public stock const PluginAuthor[] = "ArKaNeMaN";
 public stock const PluginDescription[] = "Chat message templater built on ParamsController placeholders.";
 
 public plugin_init() {
+    register_plugin(PluginName, PluginVersion, PluginAuthor);
+
     // ParamsController_Init() synchronously fires its registration and init
     // forwards, which our ParamsController_*/PCPH_* handlers below service.
     ParamsController_Init();
