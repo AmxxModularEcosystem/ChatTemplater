@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/AmxxModularEcosystem/amxx-builder/master/schema/amxbuild.schema.json
 
 name: ChatTemplater
-version: "1.0.0"
+version: "1.0.2"
 
 amxmodx:
   version: "1.10.5486"

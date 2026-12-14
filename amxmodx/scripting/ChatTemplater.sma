@@ -9,7 +9,7 @@
 #include "ChatTemplater/API/General"
 
 public stock const PluginName[] = "ChatTemplater";
-public stock const PluginVersion[] = "1.0.1";
+public stock const PluginVersion[] = "1.0.2";
 public stock const PluginAuthor[] = "ArKaNeMaN";
 public stock const PluginDescription[] = "Chat message templater built on ParamsController placeholders.";
 
