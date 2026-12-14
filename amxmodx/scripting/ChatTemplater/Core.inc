@@ -11,6 +11,12 @@
 #include <amxmodx>
 #include <ChatTemplater>
 
+// ReHLDS caps a variable-length user-message payload at MAX_USER_MSG_DATA
+// (192 bytes). A SayText payload is the sender byte plus NUL-terminated strings,
+// so the rendered line must leave room for that frame overhead.
+#define SAYTEXT_PAYLOAD_MAX_LEN 192
+new const SAYTEXT_MESSAGE_TOKEN[] = "#Spec_PlayerItem";
+
 // Re-entrancy guard: rendering may emit further messages (e.g. from an external
 // selector plugin), which must never be re-processed recursively.
 static bool:ProcessingSayText = false;
@@ -78,12 +84,26 @@ CTCore_Init() {
 
     ProcessingSayText = false;
 
-    // Chat bodies are capped at PARAM_CHAT_MESSAGE_MAX_LEN cells.
-    out[PARAM_CHAT_MESSAGE_MAX_LEN - 1] = EOS;
+    // Payload = sender byte + arg 2 token + NUL + arg 4 "" + NUL + arg 3 + NUL.
+    new payloadOverhead = 1 + sizeof(SAYTEXT_MESSAGE_TOKEN) + 1 + 1;
+    new textBudget = SAYTEXT_PAYLOAD_MAX_LEN - payloadOverhead;
+
+    // A team-chat location (arg 5) is kept as-is and also spends payload.
+    if (get_msg_args() >= 5) {
+        new placeName[PARAM_VALUE_MAX_LEN];
+        get_msg_arg_string(5, placeName, charsmax(placeName));
+        textBudget -= strlen(placeName) + 1;
+    }
+
+    if (textBudget < 0) {
+        textBudget = 0;
+    }
+
+    out[textBudget] = EOS;
 
     // '#Spec_PlayerItem' renders a single colour-capable string: put the fully
     // rendered line in arg 3 and blank the template's other argument.
-    set_msg_arg_string(2, "#Spec_PlayerItem");
+    set_msg_arg_string(2, SAYTEXT_MESSAGE_TOKEN);
     set_msg_arg_string(3, out);
     set_msg_arg_string(4, "");
 
